@@ -29,12 +29,28 @@ import javax.ws.rs.core.Response;
             content = @Content(mediaType = "application/json", schema = @Schema(implementation = ErrorResponse.class)))
 })
 public class Weather {
-    private final WeatherDao dao = new WeatherDao();
-    private final WeatherService service = new WeatherService();
+    private final WeatherDao dao;
+    private final WeatherService service;
 
     @PathParam("zipcode")
     @Parameter(description = "5-digit US ZIP code", example = "53704",  required = true)
     private String zipCode;
+
+    /**
+     * No-arg constructor called by JAX-RS (Jersey) in production
+     */
+    public Weather() {
+        this(new WeatherDao(), new WeatherService(), null);
+    }
+
+    /**
+     * With-arg constructor called by unit tests
+     */
+    Weather(WeatherDao dao, WeatherService service, String zipCode) {
+        this.dao = dao;
+        this.service = service;
+        this.zipCode = zipCode;
+    }
 
     /**
      * 1. Returns the complete current weather and location payload.
