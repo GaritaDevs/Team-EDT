@@ -54,6 +54,7 @@ class WeatherServiceTest {
         assertEquals("Clear", response.getCondition());
         assertEquals(TemperatureBracket.FREEZING, response.getTemperatureTier());
         assertFalse(response.getRecommendedClothing().isEmpty());
+        System.out.println("Rec gear: " + response.getRecommendedGear());
     }
 
     /**
