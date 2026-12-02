@@ -45,6 +45,10 @@ public class Weather {
 
     /**
      * With-arg constructor called by unit tests
+     *
+     * @param dao     the dao
+     * @param service the service
+     * @param zipCode the zip code
      */
     Weather(WeatherDao dao, WeatherService service, String zipCode) {
         this.dao = dao;
